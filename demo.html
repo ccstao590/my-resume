@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈少涛 - AI应用工程师 Web简历</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --sidebar-bg: rgba(18, 24, 38, 0.6);
+            --content-bg: rgba(255, 255, 255, 0.02);
+            --primary: #00f0ff; /* 霓虹青 */
+            --secondary: #7000ff; /* 霓虹紫 */
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* 动态背景图案 */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(112, 0, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .layout-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* 左侧边栏 - 固定 (Sticky) */
+        .sidebar {
+            position: sticky;
+            top: 40px;
+            height: calc(100vh - 80px);
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            /* 隐藏侧边栏滚动条 */
+            -ms-overflow-style: none;  
+            scrollbar-width: none;  
+        }
+        .sidebar::-webkit-scrollbar { display: none; }
+
+        .profile-container {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+            animation: pulseGlow 3s infinite;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #1a1a1a; /* 占位色 */
+        }
+
+        .name-title h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .name-title p {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-family: monospace;
+            border-right: 2px solid var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30, end), blink-caret .75s step-end infinite;
+            margin: 0 auto;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+        .info-item:hover { color: #fff; transform: translateX(5px); }
+        .info-item .label { color: #fff; font-weight: 500; min-width: 60px; }
+
+        .btn-download {
+            margin-top: auto;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .btn-download:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: var(--glow);
+        }
+        .btn-download[aria-busy="true"] {
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        /* 右侧内容区 */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* 模块通用样式 */
+        .section-card {
+            background: var(--content-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        .section-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(0, 240, 255, 0.06), transparent 40%);
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .section-card:hover::before { opacity: 1; }
+        .section-card:hover { border-color: rgba(0, 240, 255, 0.3); }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-title i { color: var(--primary); }
+
+        /* 能力进度条设计 */
+        .skill-group { margin-bottom: 25px; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+        .skill-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .skill-progress { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); width: 0; transition: width 1.5s ease-out; box-shadow: var(--glow); }
+        .skill-desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+
+        /* 时间轴样式 (经历 & 项目) */
+        .timeline {
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+            padding-left: 30px;
+            position: relative;
+        }
+        .timeline-item { position: relative; margin-bottom: 40px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -37px;
+            top: 5px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+            transition: all 0.3s;
+        }
+        .timeline-item:hover .timeline-dot { background: var(--primary); transform: scale(1.3); }
+
+        .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;}
+        .timeline-title { font-size: 1.2rem; color: #fff; font-weight: bold; }
+        .timeline-subtitle { color: var(--primary); font-size: 0.9rem; margin-top: 4px; }
+        .timeline-date { background: rgba(0, 240, 255, 0.1); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(0, 240, 255, 0.2); }
+
+        .timeline-content { color: var(--text-muted); font-size: 0.95rem; }
+        .timeline-content ul { padding-left: 20px; margin-top: 10px; }
+        .timeline-content li { margin-bottom: 8px; position: relative; list-style-type: none;}
+        .timeline-content li::before { content: "▹"; position: absolute; left: -20px; color: var(--secondary); }
+
+        /* 标签 */
+        .tags-container { display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0; }
+        .tech-tag {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #fff;
+            transition: all 0.3s;
+        }
+        .tech-tag:hover { background: rgba(112, 0, 255, 0.2); border-color: var(--secondary); transform: translateY(-2px); }
+
+        /* 动画关键帧 */
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--primary); } }
+        @keyframes pulseGlow { 
+            0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.4); } 
+            70% { box-shadow: 0 0 0 15px rgba(0, 240, 255, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); } 
+        }
+
+        body.is-printing {
+            overflow: visible;
+        }
+        body.is-printing .sidebar {
+            position: relative;
+            top: 0;
+            height: auto;
+            overflow: visible;
+        }
+        body.is-printing .section-card,
+        body.is-printing .section-card.visible {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+        body.is-printing .section-card::before {
+            opacity: 0 !important;
+        }
+        body.is-printing .section-card:hover {
+            border-color: var(--border-color);
+        }
+        body.is-printing .avatar,
+        body.is-printing .name-title p,
+        body.is-printing .skill-progress {
+            animation: none !important;
+            transition: none !important;
+        }
+        body.is-printing .name-title p {
+            border-right: none;
+            width: auto;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 12mm 12mm 14mm;
+        }
+
+        @media print {
+            :root {
+                --bg-color: #ffffff;
+                --sidebar-bg: transparent;
+                --content-bg: transparent;
+                --primary: #0f4c81;
+                --secondary: #5b6470;
+                --text-main: #0f172a;
+                --text-muted: #475569;
+                --border-color: #d4dbe5;
+                --glow: none;
+            }
+
+            html, body {
+                background: #ffffff !important;
+            }
+
+            body {
+                color: var(--text-main);
+                font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+                line-height: 1.45;
+                overflow: visible !important;
+                background-image: none !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            a {
+                color: var(--primary) !important;
+                text-decoration: none;
+            }
+
+            .layout-container {
+                display: block;
+                max-width: none;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                gap: 0;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 12px;
+                position: relative;
+                top: 0;
+                height: auto;
+                margin-bottom: 14px;
+                padding: 18px 20px;
+                background: transparent;
+                border: 1px solid var(--border-color);
+                border-radius: 14px;
+                box-shadow: none;
+                backdrop-filter: none;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .profile-container {
+                display: grid;
+                grid-template-columns: 96px 1fr;
+                gap: 18px;
+                align-items: center;
+                text-align: left;
+                margin-bottom: 0;
+            }
+
+            .avatar {
+                width: 82px;
+                height: 82px;
+                margin: 0;
+                padding: 2px;
+                background: #e2e8f0;
+                box-shadow: none;
+            }
+
+            .avatar img {
+                background: #ffffff;
+            }
+
+            .name-title h1 {
+                font-size: 22pt;
+                letter-spacing: 0.5px;
+                margin-bottom: 4px;
+                color: var(--text-main);
+                background: none;
+                -webkit-text-fill-color: currentColor;
+            }
+
+            .name-title p {
+                margin: 0;
+                font-size: 10.5pt;
+                color: var(--text-muted);
+                font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+                white-space: normal;
+                overflow: visible;
+                border-right: none;
+                animation: none;
+            }
+
+            .sidebar > div[style*="font-size: 0.9rem"] {
+                margin-bottom: 0 !important;
+                color: var(--text-muted) !important;
+                font-size: 10pt !important;
+                line-height: 1.68 !important;
+            }
+
+            .info-list {
+                margin-top: 0;
+                padding-top: 12px;
+                border-top: 1px solid var(--border-color);
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px 18px;
+            }
+
+            .info-item {
+                margin-bottom: 0;
+                gap: 8px;
+                color: var(--text-muted);
+                font-size: 9.4pt;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .info-item:hover {
+                color: var(--text-muted);
+                transform: none;
+            }
+
+            .info-item .label {
+                min-width: auto;
+                color: var(--text-main);
+            }
+
+            .info-item svg,
+            .section-title svg {
+                display: none !important;
+            }
+
+            .main-content {
+                gap: 14px;
+            }
+
+            .section-card {
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                padding: 0;
+                box-shadow: none;
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+
+            .section-card::before {
+                display: none !important;
+            }
+
+            .section-title {
+                gap: 0;
+                margin-bottom: 10px;
+                padding-bottom: 6px;
+                font-size: 13pt;
+                color: var(--text-main);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .skill-group,
+            .timeline-item,
+            .tags-container,
+            .timeline-content p {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .skill-group {
+                margin-bottom: 12px;
+            }
+
+            .skill-header {
+                margin-bottom: 4px;
+                font-size: 9.8pt;
+            }
+
+            .skill-bar {
+                height: 4px;
+                background: #e2e8f0;
+            }
+
+            .skill-progress {
+                box-shadow: none;
+                background: linear-gradient(90deg, #516679, var(--primary));
+            }
+
+            .skill-desc {
+                margin-top: 4px;
+                font-size: 8.8pt;
+                color: var(--text-muted);
+            }
+
+            .timeline {
+                border-left: 1.5px solid var(--border-color);
+                padding-left: 20px;
+            }
+
+            .timeline-item {
+                margin-bottom: 18px;
+            }
+
+            .timeline-dot {
+                left: -24px;
+                top: 6px;
+                width: 8px;
+                height: 8px;
+                background: #ffffff;
+                border: 1.5px solid var(--primary);
+                box-shadow: none;
+            }
+
+            .timeline-item:hover .timeline-dot {
+                background: #ffffff;
+                transform: none;
+            }
+
+            .timeline-header {
+                margin-bottom: 6px;
+                gap: 6px 10px;
+            }
+
+            .timeline-title {
+                font-size: 11pt;
+                color: var(--text-main);
+            }
+
+            .timeline-subtitle {
+                font-size: 9.2pt;
+                color: var(--text-muted);
+            }
+
+            .timeline-date {
+                padding: 2px 8px;
+                font-size: 8.8pt;
+                color: var(--text-muted);
+                background: transparent;
+                border: 1px solid var(--border-color);
+            }
+
+            .timeline-content {
+                font-size: 9.4pt;
+                color: var(--text-muted);
+            }
+
+            .timeline-content ul {
+                margin-top: 6px;
+                padding-left: 16px;
+            }
+
+            .timeline-content li {
+                margin-bottom: 5px;
+            }
+
+            .timeline-content li::before {
+                content: "•";
+                left: -14px;
+                color: #64748b;
+            }
+
+            .tags-container {
+                gap: 6px;
+                margin: 8px 0;
+            }
+
+            .tech-tag {
+                padding: 3px 8px;
+                font-size: 8.4pt;
+                color: #334155;
+                background: #f8fafc;
+                border-color: var(--border-color);
+            }
+
+            .tech-tag:hover {
+                background: #f8fafc;
+                border-color: var(--border-color);
+                transform: none;
+            }
+
+            .no-export {
+                display: none !important;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .layout-container { grid-template-columns: 1fr; }
+            .sidebar { position: relative; top: 0; height: auto; margin-bottom: 20px; padding: 40px 20px; }
+            .timeline-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout-container" id="resumeRoot">
+        
+        <aside class="sidebar">
+            <div class="profile-container">
+                <div class="avatar">
+                    <img src="./CST.jpg" alt="陈少涛个人照片">
+                </div>
+                <div class="name-title">
+                    <h1>陈少涛</h1>
+                    <p>AI应用工程师 / 提示词工程师.</p>
+                </div>
+            </div>
+
+            <div style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 20px; line-height: 1.8;">
+                核心定位：偏 AI 应用落地的工程师，优势在于需求拆解、AI workflow 设计、AI 辅助开发与项目工程化推进。
+            </div>
+
+            <ul class="info-list">
+                <li class="info-item">
+                    <i data-lucide="user" size="18" color="var(--primary)"></i>
+                    <span class="label">姓名</span>
+                    <span>CST</span>
+                </li>
+                <li class="info-item">
+                    <i data-lucide="calendar" size="18" color="var(--primary)"></i>
+                    <span class="label">出生年月</span>
+                    <span>2000年7月</span>
+                </li>
+                <li class="info-item">
+                    <i data-lucide="map-pin" size="18" color="var(--primary)"></i>
+                    <span class="label">所在地</span>
+                    <span>广州</span>
+                </li>
+                <li class="info-item">
+                    <i data-lucide="mail" size="18" color="var(--primary)"></i>
+                    <span class="label">邮箱</span>
+                    <a href="mailto:18620129389@163.com" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: none;">18620129389@163.com</a>
+                </li>
+                <li class="info-item">
+                    <i data-lucide="github" size="18" color="var(--primary)"></i>
+                    <span class="label">GitHub</span>
+                    <a href="https://github.com/ccstao590" target="_blank" style="color: var(--text-muted); text-decoration: none;">ccstao590</a>
+                </li>
+            </ul>
+
+            <a href="#" id="downloadPdfBtn" class="btn-download no-export" style="margin-top: 40px;">
+                <i data-lucide="download" size="18"></i>
+                <span class="download-label">打印 / 导出 PDF</span>
+            </a>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="section-card reveal">
+                <h2 class="section-title"><i data-lucide="cpu"></i> 核心能力矩阵</h2>
+                <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 0.95rem;">
+                    AI应用开发方向工程师，具备需求分析、技术方案设计及 AI 协同开发经验，掌握基于大模型的应用开发流程，能够完成需求拆解、Prompt 设计、AI 代码生成、测试优化等。
+                </p>
+                
+                <div class="skill-group">
+                    <div class="skill-header"><span>AI应用开发 & AI协同</span> <span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                    <div class="skill-desc">掌握 Requirement → Prompt → Generation → Review → Test 的开发流程。日常开发中约 70% 代码通过 AI 辅助完成。</div>
+                </div>
+                
+                <div class="skill-group">
+                    <div class="skill-header"><span>Prompt Engineering</span> <span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                    <div class="skill-desc">具备结构化 Prompt 设计、多轮优化、任务拆解与输出格式控制能力；用于代码生成、资讯摘要等。</div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-header"><span>系统与工程能力 (Python/架构)</span> <span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="80%"></div></div>
+                    <div class="skill-desc">具备 API 集成、数据处理、RSS 解析、清洗、Git管理、项目结构设计能力。从需求、模块到交付视角推进项目。</div>
+                </div>
+            </section>
+
+            <section class="section-card reveal">
+                <h2 class="section-title"><i data-lucide="wrench"></i> AI工具与开发栈</h2>
+                
+                <div style="margin-bottom: 20px;">
+                    <h3 style="font-size: 1rem; color: #fff; margin-bottom: 10px;">开发技术栈</h3>
+                    <div class="tags-container">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">React (基础)</span>
+                        <span class="tech-tag">FastAPI (基础)</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">Git / GitHub</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1rem; color: #fff; margin-bottom: 10px;">AI 工具实践方式</h3>
+                    <div class="timeline-content">
+                        <ul>
+                            <li><strong style="color:var(--primary)">ChatGPT：</strong>前期需求确认、产品需求文档PDM 与 标准操作流程SOP 梳理、Prompt 编写与任务拆解。</li>
+                            <li><strong style="color:var(--primary)">Gemini：</strong>产品页面方案设计，配合 Stitch 生成前端 UI 设计与 展示方案。</li>
+                            <li><strong style="color:var(--primary)">Codex：</strong>后端代码编写、调试、复杂逻辑测试与模块级功能实现。</li>
+                            <li><strong style="color:var(--primary)">其他：</strong>Antigravity进行测试，熟悉 DeepSeek 等API 调用，使用 Claude、OpenCode 等智能体。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card reveal">
+                <h2 class="section-title"><i data-lucide="terminal"></i> 项目经验</h2>
+                <div class="timeline">
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Daily AI Digest（AI资讯自动聚合系统）</div>
+                                <div class="timeline-subtitle">AI应用开发项目 | GitHub源码: github.com/chenst010/daily-ai-digest</div>
+                            </div>
+                            <span class="timeline-date">自动化 Pipeline</span>
+                        </div>
+                        <div class="tags-container" style="margin: 10px 0;">
+                            <span class="tech-tag" style="border-color: rgba(0,240,255,0.3); color: var(--primary);">Python</span>
+                            <span class="tech-tag" style="border-color: rgba(0,240,255,0.3); color: var(--primary);">DeepSeek API</span>
+                            <span class="tech-tag" style="border-color: rgba(0,240,255,0.3); color: var(--primary);">React</span>
+                        </div>
+                        <div class="timeline-content">
+                            <p style="margin-bottom: 10px;"><strong>简介：</strong>负责建设 AI 新闻日报系统，基于 Python 搭建从 RSS 抓取、内容清洗、正文补全、去重筛选、AI 摘要与标签生成、中文翻译到日报输出的自动化流水线；前后端结合形成完整的数据处理与内容生产闭环。</p>
+                            <p><strong>工作与实践亮点：</strong></p>
+                            <ul>
+                                <li>将 LLM 能力嵌入新闻处理链路，实现结构化摘要与信息增强。</li>
+                                <li>设计摘要、关键词、主次标签与新闻意义说明的 Prompt 与输出约束。</li>
+                                <li>构建了从采集、处理、AI 增强到输出的端到端数据 Pipeline。</li>
+                                <li>后端同时支持定时调度、CLI 任务和 API 服务；具备任务日志、重试机制、锁控制、状态追踪和告警能力，工程化程度较高。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Personal Music Player（个人音乐播放器系统）</div>
+                                <div class="timeline-subtitle">Vibe Coding项目 | GitHub源码: github.com/ccstao590/personal-music-player</div>
+                            </div>
+                            <span class="timeline-date">前后端分离</span>
+                        </div>
+                        <div class="tags-container" style="margin: 10px 0;">
+                            <span class="tech-tag">React</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Supabase</span>
+                        </div>
+                        <div class="timeline-content">
+                            <p style="margin-bottom: 10px;"><strong>简介：</strong>前后端分离的个人音乐播放器系统，前端基于 React 构建检索与播放界面，后端采用 FastAPI 提供服务并结合数据库打通完整闭环。</p>
+                            <p><strong>工作与实践亮点：</strong></p>
+                            <ul>
+                                <li>使用 Gemini 生成界面设计方案并辅助前端结构梳理。</li>
+                                <li>使用 Codex 辅助后端接口实现、逻辑补全与问题定位。</li>
+                                <li>项目模块划分清楚，覆盖前端 UI、接口服务、数据存储的完整工程闭环，接口边界明确。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Lotus AI Knowledge Base（AI游戏战术知识库）</div>
+                                <div class="timeline-subtitle">AI知识库项目</div>
+                            </div>
+                            <span class="timeline-date">开发中</span>
+                        </div>
+                        <div class="timeline-content">
+                            <p style="margin-bottom: 10px;"><strong>简介：</strong>面向《无畏契约 / Valorant》地图与战术场景构建知识库系统，目标是通过结构化地图数据为玩家提供战术参考，预留 AI 语音实时指导能力。</p>
+                            <ul>
+                                <li>结合规则匹配思路探索知识库问答与战术推荐方向（贴近 RAG / 知识库场景）。</li>
+                                <li>使用 AI 工具推进后端开发与任务拆解，构建项目技术蓝图，持续沉淀可复用的 AI 开发任务系统与执行流程。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section-card reveal">
+                <h2 class="section-title"><i data-lucide="briefcase"></i> 工作经历与教育</h2>
+                <div class="timeline">
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">中通服中睿科技有限公司</div>
+                                <div class="timeline-subtitle">信息化咨询工程师</div>
+                            </div>
+                            <span class="timeline-date">2024.07 – 2025.07</span>
+                        </div>
+                        <div class="timeline-content">
+                            <ul>
+                                <li>负责政府及企业信息化建设需求调研，与客户沟通业务诉求并转化为可执行技术方案。</li>
+                                <li>参与信息化系统规划与实施支持（网络架构、信息安全、系统集成），协助定位部署问题。</li>
+                                <li>该经历沉淀了较强的需求拆解、方案设计、系统理解与跨团队沟通能力，可直接迁移到 AI 应用岗位中的任务设计与需求分析场景。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">广东工业大学</div>
+                                <div class="timeline-subtitle">计算机信息安全 · 本科</div>
+                            </div>
+                            <span class="timeline-date">2019.09 – 2024.06</span>
+                        </div>
+                        <div class="timeline-content">
+                            <p><strong>相关课程：</strong>计算机网络、数据结构、操作系统、信息安全、机器学习、概率论与数理统计等</p>
+                            <p><strong>科研经历：</strong>2022年加入计算机学院副教授团队进行数据挖掘的科研工作，主要为效用挖掘和序列模式挖掘，目前已有成果：第一作者投稿SCI二区期刊论文一篇、EI会议论文一篇、推进一项发明专利。</p>
+                            <p><strong>曾获奖项：</strong>省数学竞赛二等奖、国家奖学金、校级奖学金等</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        const resumeRoot = document.getElementById('resumeRoot');
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const downloadLabel = downloadPdfBtn?.querySelector('.download-label');
+        const revealElements = Array.from(document.querySelectorAll('.reveal'));
+        const skillProgressBars = Array.from(document.querySelectorAll('.skill-progress'));
+        const printMediaQuery = window.matchMedia ? window.matchMedia('print') : null;
+        let activePrintState = null;
+
+        // 鼠标跟随发光效果
+        document.querySelectorAll('.section-card').forEach(card => {
+            card.onmousemove = e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            };
+        });
+
+        // 滚动监听动画 (包含卡片浮现和进度条加载)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // 卡片浮现
+                    entry.target.classList.add('visible');
+                    
+                    // 触发进度条动画
+                    const progressBars = entry.target.querySelectorAll('.skill-progress');
+                    progressBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width;
+                    });
+
+                    // 可选：触发后取消监听，让动画只执行一次
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function ensureSkillProgressVisible() {
+            skillProgressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                if (width) {
+                    bar.style.width = width;
+                }
+            });
+        }
+
+        function waitForResumeImages(container) {
+            const images = Array.from(container.querySelectorAll('img'));
+
+            return Promise.all(images.map(img => {
+                if (img.complete) {
+                    if (img.naturalWidth > 0) {
+                        return Promise.resolve();
+                    }
+
+                    return Promise.reject(new Error(`图片加载失败：${img.currentSrc || img.src}`));
+                }
+
+                return new Promise((resolve, reject) => {
+                    const handleLoad = () => {
+                        cleanup();
+                        resolve();
+                    };
+
+                    const handleError = () => {
+                        cleanup();
+                        reject(new Error(`图片加载失败：${img.currentSrc || img.src}`));
+                    };
+
+                    const cleanup = () => {
+                        img.removeEventListener('load', handleLoad);
+                        img.removeEventListener('error', handleError);
+                    };
+
+                    img.addEventListener('load', handleLoad, { once: true });
+                    img.addEventListener('error', handleError, { once: true });
+                });
+            }));
+        }
+
+        function waitForFontsReady() {
+            return document.fonts?.ready || Promise.resolve();
+        }
+
+        function preparePrintState(statusText = '准备打印简历...') {
+            if (activePrintState || !resumeRoot || !downloadPdfBtn) {
+                return;
+            }
+
+            activePrintState = {
+                originalTitle: document.title,
+                originalLabel: downloadLabel?.textContent ?? '打印 / 导出 PDF',
+                revealStateSnapshot: revealElements.map(el => el.classList.contains('visible')),
+                skillWidthSnapshot: skillProgressBars.map(bar => bar.style.width)
+            };
+
+            document.title = 'CST-简历';
+            document.body.classList.add('is-printing');
+            downloadPdfBtn.setAttribute('aria-busy', 'true');
+            if (downloadLabel) {
+                downloadLabel.textContent = statusText;
+            }
+
+            revealElements.forEach(el => el.classList.add('visible'));
+            ensureSkillProgressVisible();
+        }
+
+        function restorePrintState() {
+            if (!activePrintState || !downloadPdfBtn) {
+                return;
+            }
+
+            document.body.classList.remove('is-printing');
+            document.title = activePrintState.originalTitle;
+            downloadPdfBtn.removeAttribute('aria-busy');
+            revealElements.forEach((el, index) => {
+                el.classList.toggle('visible', activePrintState.revealStateSnapshot[index]);
+            });
+            skillProgressBars.forEach((bar, index) => {
+                bar.style.width = activePrintState.skillWidthSnapshot[index];
+            });
+            if (downloadLabel) {
+                downloadLabel.textContent = activePrintState.originalLabel;
+            }
+
+            activePrintState = null;
+        }
+
+        async function downloadResumeAsPdf() {
+            if (!resumeRoot || !downloadPdfBtn) {
+                return;
+            }
+
+            try {
+                preparePrintState('正在打开打印窗口...');
+
+                await Promise.all([
+                    waitForFontsReady(),
+                    waitForResumeImages(resumeRoot)
+                ]);
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+                if (typeof window.print !== 'function') {
+                    throw new Error('当前浏览器不支持打印导出。');
+                }
+
+                window.print();
+            } catch (error) {
+                console.error('PDF 导出失败:', error);
+                alert(`PDF 导出失败：${error.message || '请稍后重试。'}`);
+                restorePrintState();
+            }
+        }
+
+        window.addEventListener('beforeprint', () => {
+            preparePrintState('正在准备打印版式...');
+        });
+        window.addEventListener('afterprint', restorePrintState);
+        if (printMediaQuery?.addEventListener) {
+            printMediaQuery.addEventListener('change', event => {
+                if (!event.matches) {
+                    restorePrintState();
+                }
+            });
+        }
+
+        if (downloadPdfBtn) {
+            downloadPdfBtn.addEventListener('click', event => {
+                event.preventDefault();
+                downloadResumeAsPdf();
+            });
+        }
+
+        window.downloadResumeAsPdf = downloadResumeAsPdf;
+    </script>
+</body>
+</html>
